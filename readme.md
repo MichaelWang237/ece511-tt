@@ -19,6 +19,10 @@ You should see both Blackhole cards listed with device info. Run this outside of
 ### 3. Submit a job via Slurm
 
 To ensure fairness for everyone, we'll be using SLURM to manage the jobs. Please submit jobs via Slurm instead of running them directly.
+You can submit a test job to slurm with the provided example job: `sbatch tt_job.sh`.
+To create your own job, you can create a shell script. Use `#SBATCH` comments to define the job's resource demands. `gres=tt:1` allocates one Tenstorrent card for your job.
+Run the shell script with `sbatch` to add it to the Slurm queue.
+
 ```bash
 #!/bin/bash
 #SBATCH --job-name=tt-test
@@ -29,11 +33,8 @@ To ensure fairness for everyone, we'll be using SLURM to manage the jobs. Please
 #SBATCH --time=01:00:00
 
 source /opt/tenstorrent/tt_env/bin/activate
-# tt-smi
-python tt_hello.py
+python <your script>
 ```
-
-Save this as `tt_job.sh` and submit with `sbatch tt_job.sh`.
 
 ### 4. Or run interactively
 
