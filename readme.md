@@ -36,12 +36,6 @@ source /opt/tenstorrent/tt_env/bin/activate
 python <your script>
 ```
 
-### 4. Or run interactively
-
-```bash
-srun --partition=student --gres=tt:1 --cpus-per-task=8 --mem=128G --pty bash
-```
-
 ---
 
 ## Installing Your Own Packages
