@@ -15,7 +15,7 @@ source /opt/tenstorrent/tt_env/bin/activate
 tt-smi
 ```
 
-You should see both Blackhole cards listed with device info.
+You should see both Blackhole cards listed with device info. Run this outside of Slurm; it will throw an error if used inside.
 ### 3. Submit a job via Slurm
 
 To ensure fairness for everyone, we'll be using SLURM to manage the jobs. Please submit jobs via Slurm instead of running them directly.
@@ -122,9 +122,6 @@ The shared TT environment includes:
 ---
 
 ## Troubleshooting
-
-**"Permission denied" on /dev/tenstorrent/**
-- Your account may not be in the `tenstorrent` group. Contact the admin.
 
 **tt-smi shows no devices**
 - Make sure you are on sprc00 (devices are only on this node).
